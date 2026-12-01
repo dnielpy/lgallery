@@ -35,13 +35,15 @@ export function MediaViewer({ items, index, onClose, onNavigate }: MediaViewerPr
       // In full screen Escape only leaves it.
       if (event.key === "Escape") { if (!document.fullscreenElement) { event.preventDefault(); onClose(); } return; }
       if (event.target instanceof HTMLInputElement) return;
+      // On a video the arrows seek 5 seconds (the player handles them), so they don't change item.
+      if (media?.kind === "video" && (event.key === "ArrowLeft" || event.key === "ArrowRight")) return;
       if (event.key === "ArrowLeft" && index > 0) { event.preventDefault(); onNavigate(index - 1); }
       if (event.key === "ArrowRight" && index < items.length - 1) { event.preventDefault(); onNavigate(index + 1); }
       if (event.key === "Tab") trapFocus(event);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [index, items.length, onClose, onNavigate]);
+  }, [index, items.length, media?.kind, onClose, onNavigate]);
 
   useEffect(() => {
     for (const candidate of [items[index - 1], items[index + 1]]) {

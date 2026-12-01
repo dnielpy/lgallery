@@ -183,8 +183,8 @@ export function VideoPlayer({ media }: { media: MediaItem }) {
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      const target = event.target as HTMLElement;
-      if (target.closest("input, textarea, [contenteditable=true]")) return;
+      const target = event.target;
+      if (target instanceof Element && target.closest("input, textarea, [contenteditable=true]")) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const v = el();
       if (!v) return;
@@ -211,6 +211,12 @@ export function VideoPlayer({ media }: { media: MediaItem }) {
             return true;
           case "l":
             seekBy(10);
+            return true;
+          case "arrowleft":
+            seekBy(-5);
+            return true;
+          case "arrowright":
+            seekBy(5);
             return true;
           case "arrowup":
           case "arrowdown": {
